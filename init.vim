@@ -148,7 +148,8 @@ set hlsearch
 "grepをvimのvimgrepを使用するようにする
 "set grepprg=internal
 " 通常のgrep
-" let exclude_file=expand('~/.config/nvim/nvim_grep_exclude.txt')
+let exclude_file=expand('~/.config/nvim/nvim_grep_exclude_file.txt')
+let exclude_dir=expand('~/.config/nvim/nvim_grep_exclude_dir.txt')
 " set 'rg --hidden --ignore-file='.exclude1_file.'$* 2>/dev/null'
 " set grepprg=rg\ --hidden\ --glob\ .git\ $*\ 2>/dev/null
 set grepprg=grep\ -RrnH\ $*\ 2>/dev/null
@@ -158,7 +159,7 @@ set grepformat=%f:%l:%m
 " vimgrep検索での除外パターン
 set wildignore+=.git/**,a.out,*.o,GPATH,GRTAGS,GTAGS,ctags,tags,*.gch,__pycache__/**
 " grep検索終了後QuickFixを自動的に開く設定
-autocmd QuickFixCmdPost *grep* cwindow
+" autocmd QuickFixCmdPost *grep* cwindow
 
 "----------------------------------------------------
 " 置換
