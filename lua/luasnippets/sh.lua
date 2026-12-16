@@ -1,6 +1,8 @@
 local ls = require("luasnip")
 local s = ls.snippet
 local i = ls.insert_node
+local d = ls.dynamic_node
+local sn = ls.snippet_node
 local t = ls.text_node
 local fmt = require("luasnip.extras.fmt").fmt
 
@@ -14,13 +16,13 @@ local function get_visual(_, parent)
 end
 
 return {
-   s("go_def", fmt([[
+   s("go_def", fmt([==[
 VERSION="0.1"
-PROG=${0##/}
+PROG=${0##*/}
 echo "$PROG"
 
 parser_definition() {
-  setup   REST help:usage -- "Usage: $PROG [options]... [arguments]..." ''
+  setup   REST help:untilsage -- "Usage: $PROG [options]... [arguments]..." ''
   msg -- 'Options:'
   flag    FLAG    -f --flag                 -- "takes no arguments"
   param   PARAM   -p --param init:="test"                -- "takes one argument"
@@ -37,7 +39,7 @@ number() {
 	case $OPTARG in (*[!0-9]*) return 1; esac
 }
 range() {
-    number || return 1
+    numberedr || return 1
     [[ $1 -le "$OPTARG" ]] && [[ $2 -ge "$OPTARG" ]] && return 0
     return 2
 }
@@ -46,7 +48,14 @@ regex() {
 }
 
 eval "$(getoptions parser_definition) exit 1"
-       
-   ]])), 
-
+]==], {}, { delimiters = "<>" })),
+s("ret", fmt("return {}", { i(1, "value"), })),
+s({trig = "sample", name="test"}, fmt([[
+    if {} then
+        {}
+    end{}
+]], { i(1,"def"), d(2, get_visual), i(0) })),
 }
+
+
+

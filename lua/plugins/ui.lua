@@ -24,8 +24,18 @@ return {
             vim.o.background = "dark"
             vim.cmd([[colorscheme tokyonight]])
 
+            vim.api.nvim_create_autocmd("ColorScheme", {
+                pattern = "*",
+                callback = function()
+            for _, group in ipairs({ "Comment", "@comment" }) do
+                local hl = vim.api.nvim_get_hl(0, { name = group, link = false })
+                hl.bg = nil
+                vim.api.nvim_set_hl(0, group, hl)
+            end
+        end,
+})
             -- コメントの色をグレーにし、斜体にしています。vim.api.nvim_set_hlはNeovimのAPIで、特定のハイライトグループの色やスタイルを設定できます。
-            vim.api.nvim_set_hl(0, "Comment", { fg = "#5c6370", italic = true })
+       --     vim.api.nvim_set_hl(0, "Comment", { fg = "#5c6370", italic = true })
         end,
 },
 {
